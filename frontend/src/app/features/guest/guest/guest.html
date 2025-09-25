@@ -1,0 +1,37 @@
+<div class="guest-container">
+  <header class="guest-header">
+    <h1>Gestão de Hóspedes</h1>
+    <button mat-flat-button color="primary" (click)="openGuestForm()">
+      <mat-icon>add</mat-icon>
+      Adicionar Hóspede
+    </button>
+  </header>
+  
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="Buscar Hóspedes">
+      <div class="tab-content">
+        <app-guest-search (search)="handleSearch($event)"></app-guest-search>
+        
+        <div class="results-container">
+          @if (isLoadingSearch()) {
+            <p>Buscando...</p> 
+          } @else {
+            <app-guest-list [guests]="searchResults()"></app-guest-list>
+          }
+        </div>
+      </div>
+    </mat-tab>
+    
+    <mat-tab label="Hóspedes no Hotel">
+      <div class="tab-content">
+        <app-guest-list [guests]="(checkedInGuests$ | async) ?? []"></app-guest-list>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Check-in Pendente">
+      <div class="tab-content">
+        <app-guest-list [guests]="(pendingCheckInGuests$ | async) ?? []"></app-guest-list>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

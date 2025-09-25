@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content [formGroup]="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Nome Completo</mat-label>
+    <input matInput formControlName="name" placeholder="Ex: João da Silva">
+    @if (form.get('name')?.hasError('required')) {
+      <mat-error>Nome é obrigatório.</mat-error>
+    }
+  </mat-form-field>
+  
+  <mat-form-field appearance="outline">
+    <mat-label>Documento</mat-label>
+    <input matInput formControlName="document" placeholder="Ex: 123.456.789-00">
+    @if (form.get('document')?.hasError('required')) {
+      <mat-error>Documento é obrigatório.</mat-error>
+    }
+  </mat-form-field>
+  
+  <mat-form-field appearance="outline">
+    <mat-label>Telefone</mat-label>
+    <input matInput formControlName="phone" placeholder="Ex: (47) 99999-9999">
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="onSave()" [disabled]="form.invalid">
+    Salvar
+  </button>
+</mat-dialog-actions>

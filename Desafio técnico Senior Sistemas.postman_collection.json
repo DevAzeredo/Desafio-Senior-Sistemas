@@ -1,0 +1,323 @@
+{
+	"info": {
+		"_postman_id": "80d82135-acc1-486c-a6a5-d3f622788c27",
+		"name": "Desafio técnico Senior Sistemas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48225169",
+		"_collection_link": "https://azeredoandre-6060015.postman.co/workspace/projeto-e~f92fe75a-89b6-42ac-9fcd-c09a0e86de57/collection/48225169-80d82135-acc1-486c-a6a5-d3f622788c27?action=share&source=collection_link&creator=48225169"
+	},
+	"item": [
+		{
+			"name": "Guest",
+			"item": [
+				{
+					"name": "Criar Hospede",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"João da Silva\",\n    \"document\": \"12345678901\",\n    \"phone\": \"47999887766\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/guest",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"guest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Hospede por nome",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/guest?name=jo",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"guest"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "jo"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Hospede por documento",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/guest?document=12345678901",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"guest"
+							],
+							"query": [
+								{
+									"key": "document",
+									"value": "12345678901"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Hospede por phone",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/guest?phone=9",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"guest"
+							],
+							"query": [
+								{
+									"key": "phone",
+									"value": "9"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar hospedes que ainda estao no hotel",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/guest/checked-in",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"guest",
+								"checked-in"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar hospedes que ainda nao realizou checkin",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/guest/pending-check-in",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"guest",
+								"pending-check-in"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reservation",
+			"item": [
+				{
+					"name": "Criar reserva",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"withVehicle\": true,\n    \"guestIds\": [\n        1\n    ],\n    \"plannedCheckinDate\": \"2025-09-23T14:00:00\",\n    \"plannedCheckoutDate\": \"2025-09-24T13:00:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CheckIn",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation/checkIn?reservationId=8",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation",
+								"checkIn"
+							],
+							"query": [
+								{
+									"key": "reservationId",
+									"value": "8"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CheckOut",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation/checkOut?reservationId=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation",
+								"checkOut"
+							],
+							"query": [
+								{
+									"key": "reservationId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelamento",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation/checkOut?reservationId=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation",
+								"checkOut"
+							],
+							"query": [
+								{
+									"key": "reservationId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reservas pendente de checkin",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation/pending-checkin",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation",
+								"pending-checkin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reservas no hotel",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation/in-house",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation",
+								"in-house"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Detalhes checkout",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reservation/checkout-details?reservationId=2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reservation",
+								"checkout-details"
+							],
+							"query": [
+								{
+									"key": "reservationId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

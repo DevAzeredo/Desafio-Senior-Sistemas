@@ -1,0 +1,30 @@
+.reservation-container {
+  padding: 24px;
+}
+
+.reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.tab-content {
+  padding-top: 20px;
+}
+
+.results-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px; 
+}
+.empty-state-message {
+  color: #6c757d; 
+  font-style: italic;
+  text-align: center;
+}

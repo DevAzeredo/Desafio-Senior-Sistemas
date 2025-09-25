@@ -1,0 +1,69 @@
+.form-row {
+  display: flex;
+  gap: 16px; 
+  margin-bottom: 8px;
+
+  mat-form-field {
+    flex: 1; 
+  }
+}
+
+.date-inputs {
+  @media (max-width: 500px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+mat-checkbox {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+hr {
+  margin: 24px 0;
+}
+
+.guest-group {
+  h4 {
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .search-criteria {
+    flex: 0 0 130px; 
+  }
+
+  .search-value {
+    flex: 1;
+  }
+}
+
+.results-container {
+  min-height: 100px; 
+  margin-top: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.selected-container {
+  margin-top: 16px;
+  min-height: 48px;
+}
+
+.empty-state {
+    padding: 16px;
+    color: grey;
+    text-align: center;
+}
+
+mat-error {
+  display: block;
+}

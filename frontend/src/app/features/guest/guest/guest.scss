@@ -1,0 +1,18 @@
+.guest-container {
+  padding: 24px;
+}
+
+.guest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.tab-content {
+  padding-top: 20px;
+}

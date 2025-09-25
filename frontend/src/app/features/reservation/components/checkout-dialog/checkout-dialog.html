@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>Confirmar Check-out</h2>
+
+<mat-dialog-content>
+  <p>Por favor, confirme os detalhes abaixo antes de finalizar o check-out.</p>
+<mat-list role="list">
+  <mat-list-item role="listitem">
+    <mat-icon matListItemIcon>person</mat-icon>
+    <div matListItemTitle>Hóspede Principal</div>
+    <div matListItemLine>{{ data.reservation.guests[0].name || 'Não informado' }}</div>
+  </mat-list-item>
+
+  <mat-list-item role="listitem">
+    <mat-icon matListItemIcon>login</mat-icon>
+    <div matListItemTitle>Data de Check-in</div>
+    @if (data.reservation.actualCheckinDate) {
+      <div matListItemLine>
+        {{ (data.reservation.actualCheckinDate * 1000) | date:'dd/MM/yyyy HH:mm' }}
+      </div>
+    } @else {
+      <div matListItemLine>Não informada</div>
+    }
+  </mat-list-item>
+
+  <mat-list-item role="listitem">
+    <mat-icon matListItemIcon>logout</mat-icon>
+    <div matListItemTitle>Data de Check-out</div>
+    @if (data.reservation.actualCheckoutDate) {
+      <div matListItemLine>
+        {{ (data.reservation.actualCheckoutDate * 1000) | date:'dd/MM/yyyy HH:mm' }}
+      </div>
+    } @else {
+      <div matListItemLine>Não informada</div>
+    }
+  </mat-list-item>
+
+  <mat-list-item role="listitem">
+    <mat-icon matListItemIcon>payments</mat-icon>
+    <div matListItemTitle>Valor Total a Pagar</div>
+    <div matListItemLine><strong>{{ data.reservation.actualTotalAmount | currency:'BRL' }}</strong></div>
+  </mat-list-item>
+</mat-list>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="onConfirm()">Confirmar Check-out</button>
+</mat-dialog-actions>

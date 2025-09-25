@@ -1,0 +1,20 @@
+<form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
+  <mat-form-field appearance="outline" class="search-criteria">
+    <mat-label>Buscar por</mat-label>
+    <mat-select formControlName="criteria">
+      <mat-option value="name">Nome</mat-option>
+      <mat-option value="document">Documento</mat-option>
+      <mat-option value="phone">Telefone</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="search-value">
+    <mat-label>Valor</mat-label>
+    <input matInput formControlName="value" placeholder="Digite para buscar...">
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit" [disabled]="searchForm.invalid">
+    <mat-icon>search</mat-icon>
+    Buscar
+  </button>
+</form>

@@ -1,0 +1,42 @@
+services:
+  database:
+    image: postgres:14-alpine
+    container_name: hotel_postgres_db
+    environment:
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel
+      POSTGRES_DB: hotel_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data-hotel-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel -d hotel_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: hotel_backend
+    environment:
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: hotel_db
+      DB_USER: hotel
+      DB_PASSWORD: hotel
+    depends_on:
+      database:
+        condition: service_healthy 
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: hotel_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+volumes:
+  postgres-data-hotel-db:

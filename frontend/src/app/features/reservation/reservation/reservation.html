@@ -1,0 +1,70 @@
+<div class="reservation-container">
+  <header class="reservation-header">
+    <h1>Gestão de Reservas</h1>
+    <button mat-flat-button color="primary" (click)="openReservationForm()">
+      <mat-icon>add</mat-icon>
+      Nova Reserva
+    </button>
+  </header>
+
+  <mat-tab-group animationDuration="0ms">
+
+    <mat-tab label="Pendentes de Check-in">
+      <div class="tab-content">
+          @if (pendingCheckIn$ | async; as reservations) {
+            @if (reservations.length > 0) {
+              <app-reservation-list
+                [reservations]="reservations"
+                status="PENDING"
+                (onCheckin)="handleCheckin($event)"
+                (onCancel)="handleCancel($event)">
+              </app-reservation-list>
+            } @else {
+              <p class="empty-state-message">Nenhuma reserva pendente de check-in foi encontrada.</p>
+            }
+          } @else { <mat-spinner diameter="50"></mat-spinner> }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Check-in">
+      <div class="tab-content">
+          @if (inhouse$ | async; as reservations) {
+            @if (reservations.length > 0) {
+              <app-reservation-list
+                [reservations]="reservations"
+                status="ACTIVE"
+                (onCheckout)="handleCheckout($event)">
+              </app-reservation-list>
+            } @else {
+              <p class="empty-state-message">Nenhuma reserva com check-in foi encontrada.</p>
+            }
+          } @else { <mat-spinner diameter="50"></mat-spinner> }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Completadas">
+      <div class="tab-content">
+          @if (completed$ | async; as reservations) {
+            @if (reservations.length > 0) {
+              <app-reservation-list [reservations]="reservations" status="COMPLETED"></app-reservation-list>
+            } @else {
+              <p class="empty-state-message">Nenhuma reserva completada foi encontrada.</p>
+            }
+          } @else { <mat-spinner diameter="50"></mat-spinner> }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Canceladas">
+      <div class="tab-content">
+          @if (cancelled$ | async; as reservations) {
+            @if (reservations.length > 0) {
+              <app-reservation-list [reservations]="reservations" status="CANCELLED"></app-reservation-list>
+            } @else {
+              <p class="empty-state-message">Nenhuma reserva cancelada foi encontrada.</p>
+            }
+          } @else { <mat-spinner diameter="50"></mat-spinner> }
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

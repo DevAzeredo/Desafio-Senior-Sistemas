@@ -1,0 +1,95 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content [formGroup]="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Check-in Planejado</mat-label>
+    <input 
+      matInput 
+      [matDatepicker]="checkinPicker" 
+      formControlName="plannedCheckinDate" 
+      [min]="today">
+    <mat-datepicker-toggle matSuffix [for]="checkinPicker"></mat-datepicker-toggle>
+    <mat-datepicker #checkinPicker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Check-out Planejado</mat-label>
+    <input 
+      matInput 
+      [matDatepicker]="checkoutPicker" 
+      formControlName="plannedCheckoutDate"
+      [min]="form.controls.plannedCheckinDate.value"
+      [disabled]="!form.controls.plannedCheckinDate.value">
+    <mat-datepicker-toggle matSuffix [for]="checkoutPicker" [disabled]="!form.controls.plannedCheckinDate.value"></mat-datepicker-toggle>
+    <mat-datepicker #checkoutPicker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-checkbox formControlName="withVehicle">Hóspede virá com veículo?</mat-checkbox>
+  
+  <hr>
+
+  <div class="guest-group">
+    <h4>Hóspedes</h4>
+
+    <div class="search-controls">
+      <mat-form-field appearance="outline" class="search-criteria">
+        <mat-select [value]="searchCriteria()" (valueChange)="searchCriteria.set($event)">
+          <mat-option value="name">Nome</mat-option>
+          <mat-option value="document">Documento</mat-option>
+          <mat-option value="phone">Telefone</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="search-value">
+        <input matInput #searchInput placeholder="Buscar por..." (input)="searchValue.set(searchInput.value)">
+      </mat-form-field>
+      <button mat-flat-button color="primary" (click)="onSearch()" [disabled]="!searchValue()">
+        <mat-icon>search</mat-icon>
+        Buscar
+      </button>
+    </div>
+
+    <div class="results-container">
+      @if (isLoadingSearch()) {
+        <mat-spinner diameter="30"></mat-spinner>
+      } @else {
+        <mat-list>
+          @for (guest of searchResults(); track guest.id) {
+            <mat-list-item>
+              <span matListItemTitle>{{ guest.name }}</span>
+              <span matListItemLine>Documento: {{ guest.document }}</span>
+              <button mat-icon-button color="primary" (click)="addGuest(guest)" matListItemMeta>
+                <mat-icon>add_circle</mat-icon>
+              </button>
+            </mat-list-item>
+          }
+        </mat-list>
+      }
+    </div>
+
+    <div class="selected-container">
+      @if (selectedGuests().length > 0) {
+        <h4>Hóspedes Selecionados</h4>
+        <mat-chip-listbox>
+          @for (guest of selectedGuests(); track guest.id) {
+            <mat-chip-row (removed)="removeGuest(guest)">
+              {{ guest.name }}
+              <button matChipRemove>
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+          }
+        </mat-chip-listbox>
+      }
+      @if (form.controls.guestIds.hasError('minlength') && form.controls.guestIds.touched) {
+          <mat-error>É necessário selecionar ao menos um hóspede.</mat-error>
+      }
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="onSave()" [disabled]="form.invalid">
+    Salvar
+  </button>
+</mat-dialog-actions>
